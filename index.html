@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Frutería Coco — Frutas y Verduras Frescas en Córdoba</title>
+  <meta name="description" content="Frutería Coco: las frutas más frescas de Córdoba. Pedí online y recibí en tu casa. Calidad garantizada, precios justos." />
+  <meta name="keywords" content="frutería, frutas frescas, verduras, Córdoba, delivery frutas, frutería online" />
+  <meta name="author" content="Frutería Coco" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://fruteria-coco.vercel.app/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Frutería Coco — Frutas Frescas en Córdoba" />
+  <meta property="og:description" content="Las frutas más frescas de Córdoba. Pedí online por WhatsApp." />
+  <meta property="og:url" content="https://fruteria-coco.vercel.app/" />
+  <meta property="og:locale" content="es_AR" />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "Frutería Coco",
+    "description": "Frutería y verdulería con delivery en Córdoba",
+    "telephone": "+543515929043",
+    "address": { "@type": "PostalAddress", "addressLocality": "Córdoba", "addressCountry": "AR" },
+    "priceRange": "$"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --green: #2ecc71;
+      --green-dark: #27ae60;
+      --orange: #f39c12;
+      --orange-light: #fef9ee;
+      --yellow: #f1c40f;
+      --red: #e74c3c;
+      --bg: #f8fdf5;
+      --white: #ffffff;
+      --text: #1a2e1a;
+      --muted: #6b7c6b;
+      --border: #e2f0e2;
+      --shadow: 0 4px 24px rgba(46,204,113,0.12);
+      --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+      --radius: 20px;
+      --radius-sm: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+    /* ── HEADER ── */
+    header {
+      position: sticky; top: 0; z-index: 200;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.2rem;
+    }
+    .header-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    }
+    .logo { display: flex; align-items: center; gap: 0.6rem; text-decoration: none; }
+    .logo-icon { font-size: 2rem; line-height: 1; }
+    .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .logo-name { font-size: 1.15rem; font-weight: 900; color: var(--green-dark); }
+    .logo-sub { font-size: 0.68rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .header-nav { display: none; }
+    @media(min-width:640px){ .header-nav { display: flex; gap: 1.5rem; list-style: none; } }
+    .header-nav a { color: var(--muted); text-decoration: none; font-weight: 700; font-size: 0.9rem; transition: color .2s; }
+    .header-nav a:hover { color: var(--green-dark); }
+    .cart-btn {
+      position: relative; background: var(--green); color: #fff;
+      border: none; border-radius: 50px; padding: 0.6rem 1.1rem;
+      font-family: inherit; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; display: flex; align-items: center; gap: 0.5rem;
+      transition: background .2s, transform .15s; white-space: nowrap;
+    }
+    .cart-btn:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .cart-count {
+      background: var(--red); color: #fff; border-radius: 50%;
+      width: 20px; height: 20px; font-size: 0.72rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      position: absolute; top: -6px; right: -6px;
+      transition: transform .3s; transform: scale(0);
+    }
+    .cart-count.visible { transform: scale(1); }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #e8f8e8 0%, #fff9e6 60%, #fef0e0 100%);
+      padding: 3.5rem 1.2rem 3rem; text-align: center; position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '🍊🍋🍇🍓🍍🥭🍉🍑';
+      position: absolute; top: -10px; left: 0; right: 0;
+      font-size: 3rem; opacity: 0.08; letter-spacing: 0.5rem;
+      white-space: nowrap; overflow: hidden; pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      background: rgba(46,204,113,0.15); border: 1.5px solid rgba(46,204,113,0.3);
+      color: var(--green-dark); padding: 0.35rem 0.9rem; border-radius: 100px;
+      font-size: 0.78rem; font-weight: 800; letter-spacing: 0.04em;
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 7vw, 3.8rem); font-weight: 900; letter-spacing: -1px;
+      line-height: 1.1; margin-bottom: 1rem; color: var(--text);
+    }
+    .hero h1 em { font-style: normal; color: var(--green-dark); }
+    .hero p { color: var(--muted); font-size: clamp(0.95rem, 2.5vw, 1.15rem); max-width: 480px; margin: 0 auto 2rem; }
+    .hero-cta {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      background: var(--green); color: #fff; padding: 0.9rem 2rem;
+      border-radius: 50px; text-decoration: none; font-weight: 800; font-size: 1rem;
+      box-shadow: 0 6px 24px rgba(46,204,113,0.4); transition: transform .2s, box-shadow .2s;
+    }
+    .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(46,204,113,0.5); }
+    .hero-fruits {
+      display: flex; justify-content: center; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+    }
+    .hero-fruit { font-size: 2.8rem; animation: float 3s ease-in-out infinite; }
+    .hero-fruit:nth-child(2){ animation-delay:.4s }
+    .hero-fruit:nth-child(3){ animation-delay:.8s }
+    .hero-fruit:nth-child(4){ animation-delay:1.2s }
+    .hero-fruit:nth-child(5){ animation-delay:1.6s }
+    @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+
+    /* ── CATALOG ── */
+    #catalogo { padding: 3rem 1.2rem; max-width: 1100px; margin: 0 auto; }
+    .section-header { text-align: center; margin-bottom: 2rem; }
+    .section-label {
+      font-size: 0.75rem; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.1em; color: var(--green-dark); margin-bottom: 0.5rem;
+    }
+    .section-title { font-size: clamp(1.5rem, 4vw, 2.2rem); font-weight: 900; letter-spacing: -0.5px; }
+
+    .filter-bar {
+      display: flex; gap: 0.6rem; justify-content: center;
+      flex-wrap: wrap; margin-bottom: 2rem;
+    }
+    .filter-btn {
+      background: var(--white); border: 1.5px solid var(--border);
+      border-radius: 50px; padding: 0.45rem 1rem;
+      font-family: inherit; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; transition: all .2s; color: var(--muted);
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--green); border-color: var(--green); color: #fff;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+    @media(min-width:480px){ .products-grid { grid-template-columns: repeat(2,1fr); gap: 1.2rem; } }
+    @media(min-width:768px){ .products-grid { grid-template-columns: repeat(3,1fr); } }
+    @media(min-width:1024px){ .products-grid { grid-template-columns: repeat(4,1fr); } }
+
+    .product-card {
+      background: var(--white); border-radius: var(--radius);
+      border: 1.5px solid var(--border); overflow: hidden;
+      transition: transform .2s, box-shadow .2s;
+      display: flex; flex-direction: column;
+    }
+    .product-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+    .product-thumb {
+      background: linear-gradient(135deg, #f0faf0, #fffbe6);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3.5rem; padding: 1.5rem; position: relative;
+    }
+    .product-badge {
+      position: absolute; top: 8px; right: 8px;
+      background: var(--red); color: #fff;
+      font-size: 0.62rem; font-weight: 800; padding: 0.2rem 0.5rem;
+      border-radius: 6px; text-transform: uppercase;
+    }
+    .product-info { padding: 0.9rem; flex: 1; display: flex; flex-direction: column; }
+    .product-name { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.15rem; }
+    .product-unit { font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-bottom: 0.5rem; }
+    .product-price { font-size: 1.15rem; font-weight: 900; color: var(--green-dark); margin-bottom: 0.8rem; }
+    .product-price span { font-size: 0.72rem; font-weight: 600; color: var(--muted); }
+    .add-btn {
+      width: 100%; background: var(--green); color: #fff; border: none;
+      border-radius: var(--radius-sm); padding: 0.6rem;
+      font-family: inherit; font-size: 0.85rem; font-weight: 800;
+      cursor: pointer; transition: background .2s, transform .15s;
+      display: flex; align-items: center; justify-content: center; gap: 0.4rem;
+      margin-top: auto;
+    }
+    .add-btn:hover { background: var(--green-dark); }
+    .add-btn.added { background: var(--green-dark); }
+    .qty-ctrl {
+      display: none; align-items: center; justify-content: space-between;
+      background: var(--green); border-radius: var(--radius-sm);
+      padding: 0.3rem 0.5rem; margin-top: auto;
+    }
+    .qty-ctrl.visible { display: flex; }
+    .qty-btn {
+      background: rgba(255,255,255,0.25); border: none; color: #fff;
+      width: 28px; height: 28px; border-radius: 8px; font-size: 1.1rem;
+      font-weight: 900; cursor: pointer; display: flex; align-items: center;
+      justify-content: center; transition: background .2s; font-family: inherit;
+    }
+    .qty-btn:hover { background: rgba(255,255,255,0.4); }
+    .qty-num { color: #fff; font-weight: 900; font-size: 1rem; min-width: 24px; text-align: center; }
+
+    /* ── CART DRAWER ── */
+    .overlay {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.4);
+      z-index: 300; opacity: 0; pointer-events: none; transition: opacity .3s;
+    }
+    .overlay.open { opacity: 1; pointer-events: all; }
+    .cart-drawer {
+      position: fixed; right: 0; top: 0; bottom: 0; width: min(420px, 100vw);
+      background: var(--white); z-index: 400; display: flex; flex-direction: column;
+      transform: translateX(100%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+      box-shadow: -8px 0 40px rgba(0,0,0,0.15);
+    }
+    .cart-drawer.open { transform: translateX(0); }
+    .cart-header {
+      padding: 1.2rem 1.3rem; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cart-title { font-size: 1.1rem; font-weight: 900; display: flex; align-items: center; gap: 0.5rem; }
+    .close-btn {
+      background: var(--bg); border: none; border-radius: 10px;
+      width: 36px; height: 36px; cursor: pointer; font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .close-btn:hover { background: var(--border); }
+    .cart-body { flex: 1; overflow-y: auto; padding: 1rem 1.3rem; }
+    .cart-empty {
+      text-align: center; padding: 3rem 1rem; color: var(--muted);
+    }
+    .cart-empty-icon { font-size: 4rem; display: block; margin-bottom: 1rem; }
+    .cart-item {
+      display: flex; align-items: center; gap: 0.9rem;
+      padding: 0.9rem 0; border-bottom: 1px solid var(--border);
+      animation: slideIn .3s ease;
+    }
+    @keyframes slideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:translateX(0)} }
+    .cart-item-icon { font-size: 2rem; flex-shrink: 0; }
+    .cart-item-info { flex: 1; }
+    .cart-item-name { font-weight: 800; font-size: 0.9rem; }
+    .cart-item-price { font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+    .cart-item-ctrl { display: flex; align-items: center; gap: 0.4rem; }
+    .ci-btn {
+      background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px;
+      width: 28px; height: 28px; cursor: pointer; font-size: 1rem; font-weight: 900;
+      display: flex; align-items: center; justify-content: center;
+      transition: all .15s; font-family: inherit;
+    }
+    .ci-btn:hover { background: var(--green); border-color: var(--green); color: #fff; }
+    .ci-qty { font-weight: 900; font-size: 0.9rem; min-width: 20px; text-align: center; }
+    .ci-total { font-weight: 900; font-size: 0.9rem; color: var(--green-dark); min-width: 56px; text-align: right; }
+
+    .cart-footer { padding: 1.2rem 1.3rem; border-top: 1px solid var(--border); }
+    .cart-subtotal {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 1rem;
+    }
+    .cart-subtotal span { font-weight: 700; color: var(--muted); }
+    .cart-subtotal strong { font-size: 1.4rem; font-weight: 900; color: var(--text); }
+
+    /* ── CHECKOUT BTN ── */
+    .checkout-btn {
+      width: 100%; padding: 1rem; border: none; border-radius: 50px;
+      font-family: inherit; font-size: 1rem; font-weight: 900;
+      cursor: pointer; position: relative; overflow: hidden;
+      background: #25D366; color: #fff;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      transition: transform .2s, box-shadow .2s;
+      display: flex; align-items: center; justify-content: center; gap: 0.6rem;
+    }
+    .checkout-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 32px rgba(37,211,102,0.5); }
+    .checkout-btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+    .checkout-btn .btn-text { transition: opacity .3s; }
+    .checkout-btn .btn-check {
+      position: absolute; font-size: 1.5rem;
+      opacity: 0; transform: scale(0); transition: all .4s;
+    }
+    .checkout-btn.sending .btn-text { opacity: 0; }
+    .checkout-btn.sending .btn-check { opacity: 1; transform: scale(1); }
+
+    /* ── WHY US ── */
+    .why { background: linear-gradient(135deg,#1a7a3a,#27ae60); color: #fff; padding: 3rem 1.2rem; }
+    .why-inner { max-width: 900px; margin: 0 auto; }
+    .why h2 { font-size: clamp(1.4rem,4vw,2rem); font-weight: 900; text-align: center; margin-bottom: 2rem; }
+    .why-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1.2rem; }
+    @media(min-width:600px){ .why-grid { grid-template-columns: repeat(4,1fr); } }
+    .why-card { text-align: center; padding: 1.2rem 0.8rem; }
+    .why-icon { font-size: 2.2rem; margin-bottom: 0.6rem; }
+    .why-label { font-size: 0.82rem; font-weight: 800; opacity: 0.9; line-height: 1.3; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center; padding: 2rem 1.2rem;
+      border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem;
+    }
+    footer strong { color: var(--green-dark); }
+
+    /* ── TOAST ── */
+    .toast {
+      position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(80px);
+      background: var(--text); color: #fff; padding: 0.7rem 1.3rem;
+      border-radius: 50px; font-size: 0.85rem; font-weight: 700;
+      z-index: 500; transition: transform .3s, opacity .3s; opacity: 0;
+      white-space: nowrap; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <a href="#" class="logo" aria-label="Frutería Coco - Inicio">
+        <span class="logo-icon">🥥</span>
+        <div class="logo-text">
+          <span class="logo-name">Frutería Coco</span>
+          <span class="logo-sub">Frescura garantizada</span>
+        </div>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul class="header-nav">
+          <li><a href="#catalogo">Catálogo</a></li>
+          <li><a href="#nosotros">Nosotros</a></li>
+        </ul>
+      </nav>
+      <button class="cart-btn" onclick="toggleCart()" aria-label="Ver carrito">
+        🛒 <span id="cart-label">Mi pedido</span>
+        <span class="cart-count" id="cart-count" aria-live="polite">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" aria-label="Bienvenida">
+    <div class="hero-badge">🌿 Frescos todos los días</div>
+    <h1>Las frutas más<br/><em>frescas</em> de Córdoba</h1>
+    <p>Elegí lo que querés, sumalo al carrito y te mandamos el pedido por WhatsApp. Simple y rápido.</p>
+    <a href="#catalogo" class="hero-cta">🍎 Ver catálogo</a>
+    <div class="hero-fruits" aria-hidden="true">
+      <span class="hero-fruit">🍓</span>
+      <span class="hero-fruit">🍊</span>
+      <span class="hero-fruit">🍇</span>
+      <span class="hero-fruit">🥭</span>
+      <span class="hero-fruit">🍍</span>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section id="catalogo" aria-label="Catálogo de productos">
+    <div style="max-width:1100px;margin:0 auto;padding:3rem 1.2rem">
+      <div class="section-header">
+        <p class="section-label">Catálogo</p>
+        <h2 class="section-title">¿Qué te llevás hoy? 🛍️</h2>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Filtrar por categoría">
+        <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
+        <button class="filter-btn" onclick="filterProducts('fruta', this)">🍎 Frutas</button>
+        <button class="filter-btn" onclick="filterProducts('citrico', this)">🍋 Cítricos</button>
+        <button class="filter-btn" onclick="filterProducts('tropical', this)">🍍 Tropicales</button>
+        <button class="filter-btn" onclick="filterProducts('baya', this)">🍓 Berries</button>
+      </div>
+
+      <div class="products-grid" id="products-grid" role="list"></div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="why" id="nosotros" aria-label="Por qué elegirnos">
+    <div class="why-inner">
+      <h2>¿Por qué Frutería Coco? 🥥</h2>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">🌿</div>
+          <div class="why-label">Frescura del día garantizada</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📦</div>
+          <div class="why-label">Delivery rápido en Córdoba</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">💬</div>
+          <div class="why-label">Pedido directo por WhatsApp</div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">💰</div>
+          <div class="why-label">Precios justos, sin sorpresas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 <strong>Frutería Coco</strong> · Córdoba, Argentina · Hecho con 🥥</p>
+  </footer>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay" onclick="toggleCart()" aria-hidden="true"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras" role="dialog" aria-modal="true">
+    <div class="cart-header">
+      <div class="cart-title">🛒 Tu pedido</div>
+      <button class="close-btn" onclick="toggleCart()" aria-label="Cerrar carrito">✕</button>
+    </div>
+    <div class="cart-body" id="cart-body">
+      <div class="cart-empty" id="cart-empty">
+        <span class="cart-empty-icon">🛒</span>
+        <p style="font-weight:700;margin-bottom:.4rem">Tu carrito está vacío</p>
+        <p style="font-size:.85rem">Agregá frutas del catálogo</p>
+      </div>
+    </div>
+    <div class="cart-footer">
+      <div class="cart-subtotal">
+        <span>Total estimado</span>
+        <strong id="cart-total">$0</strong>
+      </div>
+      <button class="checkout-btn" id="checkout-btn" onclick="sendToWhatsApp()" disabled>
+        <span class="btn-text" id="btn-text">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="white" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Pedir por WhatsApp
+        </span>
+        <span class="btn-check" aria-hidden="true">✅</span>
+      </button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const WA_NUMBER = '543515929043';
+
+    const PRODUCTS = [
+      { id:1, name:'Manzana Roja',    emoji:'🍎', price:1200, unit:'kg',  category:'fruta',    badge:null },
+      { id:2, name:'Banana',          emoji:'🍌', price:900,  unit:'kg',  category:'fruta',    badge:'Oferta' },
+      { id:3, name:'Pera',            emoji:'🍐', price:1400, unit:'kg',  category:'fruta',    badge:null },
+      { id:4, name:'Durazno',         emoji:'🍑', price:1800, unit:'kg',  category:'fruta',    badge:'Temp.' },
+      { id:5, name:'Uva Verde',       emoji:'🍇', price:2200, unit:'kg',  category:'baya',     badge:null },
+      { id:6, name:'Frutilla',        emoji:'🍓', price:2800, unit:'500g',category:'baya',     badge:'Fresca' },
+      { id:7, name:'Naranja',         emoji:'🍊', price:800,  unit:'kg',  category:'citrico',  badge:null },
+      { id:8, name:'Limón',           emoji:'🍋', price:700,  unit:'kg',  category:'citrico',  badge:null },
+      { id:9, name:'Pomelo',          emoji:'🍈', price:950,  unit:'kg',  category:'citrico',  badge:null },
+      { id:10,name:'Mandarina',       emoji:'🍊', price:1100, unit:'kg',  category:'citrico',  badge:null },
+      { id:11,name:'Sandía',          emoji:'🍉', price:1500, unit:'kg',  category:'tropical', badge:null },
+      { id:12,name:'Ananá',           emoji:'🍍', price:2400, unit:'u.',  category:'tropical', badge:null },
+      { id:13,name:'Mango',           emoji:'🥭', price:2600, unit:'u.',  category:'tropical', badge:'Import.' },
+      { id:14,name:'Kiwi',            emoji:'🥝', price:3200, unit:'6 u.',category:'tropical', badge:null },
+      { id:15,name:'Arándanos',       emoji:'🫐', price:3500, unit:'200g',category:'baya',     badge:'Super food' },
+      { id:16,name:'Melón',           emoji:'🍈', price:1800, unit:'kg',  category:'tropical', badge:null },
+    ];
+
+    let cart = {};
+    let currentFilter = 'todos';
+
+    function fmt(n){ return '$' + n.toLocaleString('es-AR'); }
+
+    function renderProducts(filter){
+      const grid = document.getElementById('products-grid');
+      const filtered = filter === 'todos' ? PRODUCTS : PRODUCTS.filter(p => p.category === filter);
+      grid.innerHTML = filtered.map(p => {
+        const qty = cart[p.id]?.qty || 0;
+        return `
+        <article class="product-card" role="listitem" data-id="${p.id}" data-category="${p.category}">
+          <div class="product-thumb">
+            <span role="img" aria-label="${p.name}" style="font-size:3.5rem">${p.emoji}</span>
+            ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
+          </div>
+          <div class="product-info">
+            <div class="product-name">${p.name}</div>
+            <div class="product-unit">Por ${p.unit}</div>
+            <div class="product-price">${fmt(p.price)} <span>/ ${p.unit}</span></div>
+            <button class="add-btn" id="add-${p.id}" onclick="addToCart(${p.id})" style="${qty>0?'display:none':''}" aria-label="Agregar ${p.name} al carrito">
+              + Agregar
+            </button>
+            <div class="qty-ctrl ${qty>0?'visible':''}" id="qty-${p.id}" role="group" aria-label="Cantidad de ${p.name}">
+              <button class="qty-btn" onclick="changeQty(${p.id},-1)" aria-label="Quitar uno">−</button>
+              <span class="qty-num" id="qnum-${p.id}">${qty}</span>
+              <button class="qty-btn" onclick="changeQty(${p.id},1)" aria-label="Agregar uno">+</button>
+            </div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+
+    function filterProducts(cat, btn){
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts(cat);
+    }
+
+    function addToCart(id){
+      const p = PRODUCTS.find(x => x.id === id);
+      if(!p) return;
+      cart[id] = { ...p, qty: 1 };
+      updateCardUI(id);
+      updateCartUI();
+      showToast(`${p.emoji} ${p.name} agregado`);
+    }
+
+    function changeQty(id, delta){
+      if(!cart[id]) return;
+      cart[id].qty += delta;
+      if(cart[id].qty <= 0){ delete cart[id]; }
+      updateCardUI(id);
+      updateCartUI();
+    }
+
+    function updateCardUI(id){
+      const qty = cart[id]?.qty || 0;
+      const addBtn = document.getElementById(`add-${id}`);
+      const qtyCtrl = document.getElementById(`qty-${id}`);
+      const qNum = document.getElementById(`qnum-${id}`);
+      if(!addBtn) return;
+      if(qty > 0){
+        addBtn.style.display = 'none';
+        qtyCtrl.classList.add('visible');
+        qNum.textContent = qty;
+      } else {
+        addBtn.style.display = '';
+        qtyCtrl.classList.remove('visible');
+      }
+    }
+
+    function updateCartUI(){
+      const items = Object.values(cart);
+      const total = items.reduce((s,i) => s + i.price * i.qty, 0);
+      const count = items.reduce((s,i) => s + i.qty, 0);
+      const countEl = document.getElementById('cart-count');
+      countEl.textContent = count;
+      countEl.classList.toggle('visible', count > 0);
+      document.getElementById('cart-total').textContent = fmt(total);
+      const btn = document.getElementById('checkout-btn');
+      btn.disabled = count === 0;
+      renderCartBody(items, total);
+    }
+
+    function renderCartBody(items, total){
+      const body = document.getElementById('cart-body');
+      const empty = document.getElementById('cart-empty');
+      if(items.length === 0){
+        body.innerHTML = '';
+        body.appendChild(empty);
+        return;
+      }
+      body.innerHTML = items.map(i => `
+        <div class="cart-item" role="listitem">
+          <span class="cart-item-icon" role="img" aria-label="${i.name}">${i.emoji}</span>
+          <div class="cart-item-info">
+            <div class="cart-item-name">${i.name}</div>
+            <div class="cart-item-price">${fmt(i.price)} / ${i.unit}</div>
+          </div>
+          <div class="cart-item-ctrl" role="group" aria-label="Cantidad">
+            <button class="ci-btn" onclick="changeQty(${i.id},-1)" aria-label="Quitar uno">−</button>
+            <span class="ci-qty">${i.qty}</span>
+            <button class="ci-btn" onclick="changeQty(${i.id},1)" aria-label="Agregar uno">+</button>
+          </div>
+          <div class="ci-total">${fmt(i.price * i.qty)}</div>
+        </div>`).join('');
+    }
+
+    function toggleCart(){
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('overlay');
+      const open = drawer.classList.toggle('open');
+      overlay.classList.toggle('open', open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    function sendToWhatsApp(){
+      const items = Object.values(cart);
+      if(items.length === 0) return;
+      const btn = document.getElementById('checkout-btn');
+      btn.classList.add('sending');
+      btn.disabled = true;
+      const total = items.reduce((s,i) => s + i.price * i.qty, 0);
+      const lines = items.map(i => `  • ${i.qty}x ${i.name} (${i.unit}) — ${fmt(i.price * i.qty)}`).join('\n');
+      const msg =
+        `¡Hola Frutería Coco! 🥥 Quiero hacer un pedido:\n\n` +
+        `${lines}\n\n` +
+        `💰 *Total estimado: ${fmt(total)}*\n\n` +
+        `¿Me confirmás disponibilidad y precio final? ¡Gracias! 🙏`;
+      setTimeout(() => {
+        window.open(`https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank');
+        setTimeout(() => {
+          btn.classList.remove('sending');
+          btn.disabled = false;
+        }, 1500);
+      }, 800);
+    }
+
+    function showToast(msg){
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // Init
+    renderProducts('todos');
+    updateCartUI();
+  </script>
+</body>
+</html>
